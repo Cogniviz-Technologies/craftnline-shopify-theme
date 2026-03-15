@@ -1,0 +1,63 @@
+<section class="content-section collection-template">
+  <div class="page-width">
+    <div class="section-heading section-heading--split">
+      <div>
+        <p class="section-eyebrow">Collection</p>
+        <h1>{{ collection.title }}</h1>
+      </div>
+      <div class="section-copy rte">{{ collection.description }}</div>
+    </div>
+
+    {% paginate collection.products by section.settings.products_per_page %}
+      <div class="product-grid">
+        {% for product in collection.products %}
+          <article class="product-card">
+            <a href="{{ product.url }}">
+              <div class="product-card__media">
+                {% if product.featured_image %}
+                  {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: product.title }}
+                {% else %}
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {% endif %}
+              </div>
+              <div class="product-card__content">
+                <p class="product-card__vendor">{{ product.vendor }}</p>
+                <h3>{{ product.title }}</h3>
+                <div class="product-card__meta">
+                  <span>{{ product.price | money }}</span>
+                </div>
+              </div>
+            </a>
+          </article>
+        {% else %}
+          <div class="empty-state">
+            <p>No products found in this collection yet.</p>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if paginate.pages > 1 %}
+        <nav class="pagination" aria-label="Pagination">
+          {{ paginate | default_pagination }}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 6,
+      "max": 24,
+      "step": 3,
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

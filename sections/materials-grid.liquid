@@ -1,0 +1,78 @@
+<section class="content-section" id="shopify-section-materials-grid">
+  <div class="page-width">
+    <div class="section-heading">
+      <p class="section-eyebrow">Material expertise</p>
+      <h2>{{ section.settings.heading }}</h2>
+      <p class="section-copy">{{ section.settings.subheading }}</p>
+    </div>
+    <div class="materials-grid">
+      {% for block in section.blocks %}
+        <article class="material-card" {{ block.shopify_attributes }}>
+          <p class="material-card__index">0{{ forloop.index }}</p>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Materials grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Materials we use"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Engineered for appearance, fit, and everyday practicality"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "material",
+      "name": "Material",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "PLA"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Clean finish and broad suitability for lifestyle products."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Materials grid",
+      "blocks": [
+        {
+          "type": "material"
+        },
+        {
+          "type": "material"
+        },
+        {
+          "type": "material"
+        },
+        {
+          "type": "material"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

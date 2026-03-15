@@ -1,0 +1,98 @@
+<section class="hero-section">
+  <div class="page-width hero-section__grid">
+    <div class="hero-section__content">
+      <p class="section-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1>{{ section.settings.heading }}</h1>
+      <p class="hero-section__text">{{ section.settings.text }}</p>
+      <div class="hero-section__actions">
+        {% if section.settings.primary_button_label != blank %}
+          <a class="button button--primary" href="{{ section.settings.primary_button_link }}">{{ section.settings.primary_button_label }}</a>
+        {% endif %}
+        {% if section.settings.secondary_button_label != blank %}
+          <a class="button button--secondary" href="{{ section.settings.secondary_button_link }}">{{ section.settings.secondary_button_label }}</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card__shine"></div>
+      <p class="hero-card__label">Craftnline signature</p>
+      <h2>Premium polymer-made products with a luxury presentation.</h2>
+      <div class="hero-card__stats">
+        <span>{{ section.settings.stat_one }}</span>
+        <span>{{ section.settings.stat_two }}</span>
+        <span>{{ section.settings.stat_three }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Luxury 3D printing studio"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Craftnline makes premium 3D printed products feel gift-worthy."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Designed for modern gifting, decor, desk setups, and practical everyday use."
+    },
+    {
+      "type": "text",
+      "id": "primary_button_label",
+      "label": "Primary button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Secondary button label",
+      "default": "Explore materials"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "text",
+      "id": "stat_one",
+      "label": "Stat one",
+      "default": "Precision layers"
+    },
+    {
+      "type": "text",
+      "id": "stat_two",
+      "label": "Stat two",
+      "default": "Gift-ready appeal"
+    },
+    {
+      "type": "text",
+      "id": "stat_three",
+      "label": "Stat three",
+      "default": "Professional finish"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}

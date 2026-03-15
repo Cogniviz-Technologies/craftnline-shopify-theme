@@ -1,0 +1,54 @@
+<section class="content-section cart-template">
+  <div class="page-width">
+    <div class="section-heading section-heading--split">
+      <div>
+        <p class="section-eyebrow">Cart</p>
+        <h1>Your selections</h1>
+      </div>
+      <p class="section-copy">A polished checkout journey starts with a clean cart summary.</p>
+    </div>
+
+    {% if cart.item_count > 0 %}
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        <div class="cart-items">
+          {% for item in cart.items %}
+            <div class="cart-item">
+              <div class="cart-item__media">
+                {% if item.image %}
+                  {{ item.image | image_url: width: 320 | image_tag: loading: 'lazy', alt: item.product.title }}
+                {% endif %}
+              </div>
+              <div class="cart-item__content">
+                <h2><a href="{{ item.url }}">{{ item.product.title }}</a></h2>
+                <p>{{ item.final_line_price | money }}</p>
+                <label for="Updates_{{ item.key }}">Quantity</label>
+                <input id="Updates_{{ item.key }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="cart-summary">
+          <p>Subtotal</p>
+          <strong>{{ cart.total_price | money }}</strong>
+          <div class="cart-summary__actions">
+            <button class="button button--secondary" type="submit" name="update">Update cart</button>
+            <button class="button button--primary" type="submit" name="checkout">Checkout</button>
+          </div>
+        </div>
+      </form>
+    {% else %}
+      <div class="empty-state">
+        <p>Your cart is empty. Start with your best collection or featured products.</p>
+        <a class="button button--primary" href="{{ routes.all_products_collection_url }}">Browse products</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main cart",
+  "settings": []
+}
+{% endschema %}

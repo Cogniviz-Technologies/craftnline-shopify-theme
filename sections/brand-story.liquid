@@ -1,0 +1,43 @@
+<section class="content-section content-section--light">
+  <div class="page-width brand-story">
+    <div>
+      <p class="section-eyebrow">About Craftnline</p>
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+    <div>
+      <p class="section-copy">{{ section.settings.text }}</p>
+      <blockquote>{{ section.settings.quote }}</blockquote>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand story",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Professional quality, modern materials, elevated presentation"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Craftnline is a design-led 3D printing brand focused on beautifully made consumer products."
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Quote",
+      "default": "Built to look refined on the shelf, on the desk, and in the gift box."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand story"
+    }
+  ]
+}
+{% endschema %}

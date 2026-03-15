@@ -1,0 +1,8 @@
+*.zip
+Thumbs.db
+Desktop.ini
+.DS_Store
+node_modules/
+.shopify/
+dist/
+build/

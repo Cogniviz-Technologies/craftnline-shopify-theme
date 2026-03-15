@@ -1,0 +1,129 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Luxury 3D printing studio",
+        "heading": "Craftnline makes premium 3D printed products feel gift-worthy.",
+        "text": "Designed for modern gifting, decor, desk setups, and practical everyday use. We print in PLA, PLA Pro+, ABS, and other quality polymers with a refined finish.",
+        "primary_button_label": "Shop featured products",
+        "primary_button_link": "/collections/all",
+        "secondary_button_label": "Why our materials matter",
+        "secondary_button_link": "#shopify-section-materials-grid",
+        "stat_one": "Precision layers",
+        "stat_two": "Gift-ready appeal",
+        "stat_three": "Professional finish"
+      }
+    },
+    "brand_story": {
+      "type": "brand-story",
+      "settings": {
+        "heading": "Professional quality, modern materials, elevated presentation",
+        "text": "Craftnline is a design-led 3D printing brand focused on beautifully made consumer products. We do not sell metal-printed goods. Our range is produced using polymers such as PLA, PLA Pro+, ABS, and other suitable materials chosen for durability, finish, and intended use.",
+        "quote": "Built to look refined on the shelf, on the desk, and in the gift box."
+      }
+    },
+    "materials-grid": {
+      "type": "materials-grid",
+      "settings": {
+        "heading": "Materials we use",
+        "subheading": "Engineered for appearance, fit, and everyday practicality"
+      },
+      "blocks": {
+        "material-1": {
+          "type": "material",
+          "settings": {
+            "title": "PLA",
+            "text": "Clean finish, wide color range, and ideal for decorative and lifestyle products."
+          }
+        },
+        "material-2": {
+          "type": "material",
+          "settings": {
+            "title": "PLA Pro+",
+            "text": "Improved toughness for premium pieces that need a stronger everyday feel."
+          }
+        },
+        "material-3": {
+          "type": "material",
+          "settings": {
+            "title": "ABS",
+            "text": "Better heat resistance and durability for selected functional products."
+          }
+        },
+        "material-4": {
+          "type": "material",
+          "settings": {
+            "title": "More curated polymers",
+            "text": "We select materials according to the use case, appearance, and product intent."
+          }
+        }
+      },
+      "block_order": ["material-1", "material-2", "material-3", "material-4"]
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Featured collection",
+        "text": "Connect your best collection here from the theme editor to showcase bestsellers and new arrivals.",
+        "collection": "",
+        "products_to_show": 4
+      }
+    },
+    "luxury_benefits": {
+      "type": "luxury-benefits",
+      "blocks": {
+        "benefit-1": {
+          "type": "benefit",
+          "settings": {
+            "title": "Design-first products",
+            "text": "Objects created to feel considered, polished, and worth displaying."
+          }
+        },
+        "benefit-2": {
+          "type": "benefit",
+          "settings": {
+            "title": "Precision printing",
+            "text": "Reliable processes tuned for consistency, finish quality, and fit."
+          }
+        },
+        "benefit-3": {
+          "type": "benefit",
+          "settings": {
+            "title": "Giftable presentation",
+            "text": "A premium storefront experience that supports higher perceived value."
+          }
+        }
+      },
+      "block_order": ["benefit-1", "benefit-2", "benefit-3"]
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "faq-1": {
+          "type": "item",
+          "settings": {
+            "question": "What materials do you use?",
+            "answer": "We primarily work with PLA, PLA Pro+, ABS, and other selected polymers depending on the product."
+          }
+        },
+        "faq-2": {
+          "type": "item",
+          "settings": {
+            "question": "Do you offer metal 3D printing?",
+            "answer": "No. Craftnline focuses on polymer-based 3D printed products, not metal printing."
+          }
+        },
+        "faq-3": {
+          "type": "item",
+          "settings": {
+            "question": "Can this theme support normal Shopify products?",
+            "answer": "Yes. Add products, collections, images, and descriptions in Shopify admin, then assign collections in the theme editor."
+          }
+        }
+      },
+      "block_order": ["faq-1", "faq-2", "faq-3"]
+    }
+  },
+  "order": ["hero", "brand_story", "materials-grid", "featured_collection", "luxury_benefits", "faq"]
+}

@@ -1,0 +1,56 @@
+<footer class="site-footer">
+  <div class="page-width site-footer__grid">
+    <div>
+      <p class="site-footer__eyebrow">{{ shop.name | default: 'Craftnline' }}</p>
+      <h2>Luxury 3D printed goods for gifting, decor, and daily utility.</h2>
+      <p>{{ settings.brand_tagline | default: 'Luxury 3D printed products' }}</p>
+      <p>{{ section.settings.text }}</p>
+    </div>
+    <div>
+      <p class="site-footer__label">Quick links</p>
+      <div class="site-footer__links">
+        {% for link in section.settings.menu.links %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      <p class="site-footer__label">Materials</p>
+      <div class="site-footer__links">
+        <span>PLA</span>
+        <span>PLA Pro+</span>
+        <span>ABS</span>
+        <span>Polymer-based 3D printing</span>
+      </div>
+    </div>
+  </div>
+  <div class="page-width site-footer__bottom">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | default: 'Craftnline' }}. {{ section.settings.bottom_text }}</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Craftnline presents polymer-based 3D printing with a premium storefront experience. No metal printing, just carefully produced products that look refined and sell with confidence."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Footer menu",
+      "default": "footer"
+    },
+    {
+      "type": "text",
+      "id": "bottom_text",
+      "label": "Bottom text",
+      "default": "Built for a polished and professional ecommerce presence."
+    }
+  ]
+}
+{% endschema %}
